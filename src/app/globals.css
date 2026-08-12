@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@theme {
+  --color-gold-50: #fbf8eb;
+  --color-gold-100: #f4ecbe;
+  --color-gold-200: #ecdf8e;
+  --color-gold-300: #e2ce5b;
+  --color-gold-400: #d4b52b;
+  --color-gold-500: #c59b27;
+  --color-gold-600: #aa7c1e;
+  --color-gold-700: #885d18;
+  --color-gold-800: #6a4714;
+  --color-gold-900: #573912;
+  --color-gold-950: #321e07;
+
+  --color-luxury-bg: #09090b;
+  --color-luxury-card: rgba(18, 18, 22, 0.7);
+  --color-luxury-border: rgba(197, 155, 39, 0.15);
+  --color-luxury-border-hover: rgba(197, 155, 39, 0.3);
+
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-jakarta);
+
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-pulse-slow: pulseSlow 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  --animate-glow: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes pulseSlow {
+  0%, 100% {
+    opacity: 0.2;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.4;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px rgba(197, 155, 39, 0.2), 0 0 20px rgba(197, 155, 39, 0.1);
+  }
+  to {
+    text-shadow: 0 0 20px rgba(197, 155, 39, 0.4), 0 0 30px rgba(197, 155, 39, 0.2);
+  }
+}
+
+:root {
+  --background: #09090b;
+  --foreground: #f4f4f5;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  font-family: var(--font-jakarta), sans-serif;
+}
+
+/* Glassmorphism custom classes */
+.glass-effect {
+  background: rgba(18, 18, 22, 0.75);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(197, 155, 39, 0.12);
+}
+
+.glass-effect-hover {
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.glass-effect-hover:hover {
+  background: rgba(18, 18, 22, 0.85);
+  border-color: rgba(197, 155, 39, 0.25);
+  box-shadow: 0 10px 30px -10px rgba(197, 155, 39, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Smooth Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #09090b;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c59b27;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #aa7c1e;
+}
+
+/* Text glow */
+.gold-text-glow {
+  text-shadow: 0 0 20px rgba(197, 155, 39, 0.15);
+}
+
+/* Custom Gradients */
+.gold-gradient-bg {
+  background: radial-gradient(circle at 50% 50%, rgba(197, 155, 39, 0.15) 0%, rgba(9, 9, 11, 0) 70%);
+}
+
+.gold-text-gradient {
+  background: linear-gradient(135deg, #f4ecbe 0%, #c59b27 50%, #aa7c1e 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
